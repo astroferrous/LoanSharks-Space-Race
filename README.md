@@ -11,7 +11,7 @@ A team race to the Moon for the LoanSharks OSRS clan. Every tile on the board is
 | Page | What it shows |
 |---|---|
 | **Launch Pad** | The launch site with every team's rocket, the three stages, and each team's pieces, fuel and points |
-| **Mission Board** | Every tile by tier, with its points and which teams have done it. Pick a team to see its board in quest-list colours |
+| **Mission Board** | Every tile by tier, with its points and which teams have done it. Pick a team to see its board in quest-list colors |
 | **Flight Log** | Every approved tile in time order, with the milestone it reached (a piece built, fuel, launch) |
 | **Crews** | Each team's captain and crew |
 | **Mission Rules** | How the race works, and the dates, buy-in and prizes |

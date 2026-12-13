@@ -146,7 +146,7 @@ for i in range(1, TEAM_SLOTS + 1):
     ws.cell(r, 4, f'=IF(A{r}="","",SUMPRODUCT({pts},({claims}<{limit})*{claims}+({claims}>={limit})*{limit}))')
     ws.cell(r, 5, f'=IF(A{r}="","",SUMPRODUCT((Bounties!$A${FIRST}:$A${LAST}<>"")*({claims}>={limit})))')
     total = "'Read me'!$B$18"
-    ws.cell(r, 6, f'=IF(A{r}="","",IF(D{r}>={total},"Launched",IF(D{r}>={total}/2,"Fuelling","Building")))')
+    ws.cell(r, 6, f'=IF(A{r}="","",IF(D{r}>={total},"Launched",IF(D{r}>={total}/2,"Fueling","Building")))')
     for c in range(1, 7):
         ws.cell(r, c).border = box
         if c >= 4:

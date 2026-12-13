@@ -30,7 +30,7 @@ function render(race, state) {
         h('ul', {},
           h('li', {}, 'Harder tiles are worth more. Each team can complete each tile once.'),
           h('li', {}, 'Tiles are grouped into tiers by points: ',
-            EVENT.tiers.map((t, k) => [h('b', { style: { color: t.colour } }, t.name), k < EVENT.tiers.length - 1 ? ', ' : '.'])),
+            EVENT.tiers.map((t, k) => [h('b', { style: { color: t.color } }, t.name), k < EVENT.tiers.length - 1 ? ', ' : '.'])),
           h('li', {}, 'You can do tiles in any order. Easy tiles get the engine on quickly, but every tile has to be done to launch.'),
           h('li', {}, d.submissions))),
       h('section', { class: 'panel' },

@@ -5,7 +5,7 @@
 // Their names on the site come from EVENT.pieces in js/config.js.
 const TICK_MS = 600;
 
-// ------------------------------------------------------------ colour helpers
+// ------------------------------------------------------------ color helpers
 function shade(hex, f) {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
   const out = c.map(v => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1)));
@@ -30,8 +30,8 @@ function cyl(y, h, [dark, lit, mid]) {
 
 // ------------------------------------------------------------ the rocket
 // Drawn in a 100 x 220 box; the flame hangs below it. Parts not built yet are a blueprint outline.
-function rocket({ built = 0, fuel = 0, flying = false, colour = '#e0533d', tick = 0 } = {}) {
-  const c = colour, cL = shade(c, 1.3), cD = shade(c, .62);
+function rocket({ built = 0, fuel = 0, flying = false, color = '#e0533d', tick = 0 } = {}) {
+  const c = color, cL = shade(c, 1.3), cD = shade(c, .62);
   const bp = ' fill="#5fd0ff" fill-opacity=".07" stroke="#5fd0ff" stroke-width="2" stroke-dasharray="5 4"';
   const level = Math.max(0, Math.min(1, fuel));
   const fh = Math.round(44 * level);
@@ -204,7 +204,7 @@ function sceneFrame(teams, tick) {
       `<rect x="${x - 58}" y="${g - 14}" width="116" height="14" fill="none"${OUT}/>` +
       poly([[x - 50, g], [x - 40, g + 18], [x + 40, g + 18], [x + 50, g]], '#34373e');
     s += `<rect x="${x - 57}" y="${g - 74}" width="3" height="62" fill="#c8a03c"/>` +
-      poly([[x - 54, g - 74], [x - 28, g - 74], [x - 34, g - 66], [x - 28, g - 58], [x - 54, g - 58]], t.colour, OUT);
+      poly([[x - 54, g - 74], [x - 28, g - 74], [x - 34, g - 66], [x - 28, g - 58], [x - 54, g - 58]], t.color, OUT);
 
     if (t.launched) {
       [[-34, 4, 16], [-14, -2, 20], [6, 2, 22], [26, -2, 18], [42, 4, 13], [-4, -20, 14], [16, -18, 12]].forEach(([ox, oy, r], k) => {
@@ -212,7 +212,7 @@ function sceneFrame(teams, tick) {
         s += poly(ngon(x + ox, g - 4 + oy, rr, 7), '#8d93a6') + poly(ngon(x + ox - 3, g - 7 + oy, rr * .65, 7), '#b9bfd0');
       });
       const f = flight(x, i);
-      s += `<g transform="translate(${f.cx.toFixed(1)} ${f.cy}) rotate(${f.angle.toFixed(1)}) scale(${f.fs}) translate(-50 -110)">${rocket({ built: 5, fuel: 1, flying: true, colour: t.colour, tick })}</g>`;
+      s += `<g transform="translate(${f.cx.toFixed(1)} ${f.cy}) rotate(${f.angle.toFixed(1)}) scale(${f.fs}) translate(-50 -110)">${rocket({ built: 5, fuel: 1, flying: true, color: t.color, tick })}</g>`;
     } else {
       s += `<g transform="translate(${x - rw / 2} ${g - rh - 14}) scale(${scale})">${rocket({ ...t, tick })}</g>`;
     }
@@ -227,9 +227,9 @@ function launchScene(teams) {
   wrap.className = 'scene';
   wrap.append(pixelArt([sceneFrame(teams, 0), sceneFrame(teams, 1)], W, H, 600, "Launch site: every team's rocket, from Gielinor to the Moon"));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const text = (x, y, str, colour, anchor = 'middle') =>
-    `<text x="${x + 2}" y="${y + 2}" fill="#000" text-anchor="${anchor}">${esc(str)}</text><text x="${x}" y="${y}" fill="${colour}" text-anchor="${anchor}">${esc(str)}</text>`;
-  const labels = teams.map((t, i) => text(padX(i, teams.length), ground + 44, t.name, t.colour)).join('') +
+  const text = (x, y, str, color, anchor = 'middle') =>
+    `<text x="${x + 2}" y="${y + 2}" fill="#000" text-anchor="${anchor}">${esc(str)}</text><text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}">${esc(str)}</text>`;
+  const labels = teams.map((t, i) => text(padX(i, teams.length), ground + 44, t.name, t.color)).join('') +
     text(moonX + 63, 224, 'The Moon', '#ffff00') + text(22, H - 16, 'Gielinor', '#ffff00', 'start');
   wrap.insertAdjacentHTML('beforeend', `<svg class="labels" viewBox="0 0 ${W} ${H}" aria-hidden="true">${labels}</svg>`);
   return wrap;
@@ -239,6 +239,6 @@ function launchScene(teams) {
 function crest() {
   const s = poly(ngon(60, 60, 56, 16, 0), '#0c1433', ' stroke="#c8a03c" stroke-width="5"') + facetedMoon(66, 66, 30, 12) +
     poly(ngon(58, 58, 6, 6), '#a8a18a') + poly(ngon(78, 76, 8, 6), '#a8a18a');
-  const frame = tick => s + `<g transform="translate(20 16) rotate(-28) scale(.22)">${rocket({ built: 5, fuel: 1, flying: true, colour: '#e0533d', tick })}</g>`;
+  const frame = tick => s + `<g transform="translate(20 16) rotate(-28) scale(.22)">${rocket({ built: 5, fuel: 1, flying: true, color: '#e0533d', tick })}</g>`;
   return pixelArt([frame(0), frame(1)], 120, 120, 60, '');
 }

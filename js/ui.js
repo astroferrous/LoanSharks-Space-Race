@@ -37,7 +37,7 @@ function wikiImage(name) {
   if (/^(https?:)?\/\//.test(name) || name.includes('/')) return name;
   return 'https://oldschool.runescape.wiki/images/' + encodeURIComponent(name.replace(/ /g, '_')).replace(/%2C/g, ',') + '.png';
 }
-const teamStyle = team => ({ '--team': team.colour });
+const teamStyle = team => ({ '--team': team.color });
 const teamName = team => h('span', { class: 'team-name', style: teamStyle(team) }, team.name);
 const tierOf = points => EVENT.tiers.find(t => points >= t.min) || EVENT.tiers[EVENT.tiers.length - 1];
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
@@ -50,7 +50,7 @@ function stageText(team, race) {
     const need = Math.ceil((team.built + 1) * team.perPiece - team.points - 1e-9);
     return { stage: 'Stage 1 · Building', next: need + ' pts to the ' + EVENT.pieces[team.built].toLowerCase() };
   }
-  return { stage: 'Stage 2 · Fuelling', next: (race.total - team.points) + ' pts to launch' };
+  return { stage: 'Stage 2 · Fueling', next: (race.total - team.points) + ' pts to launch' };
 }
 
 // Builds the header, tabs and footer once.

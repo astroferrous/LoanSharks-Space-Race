@@ -128,7 +128,7 @@ function buildRace(raw) {
   teams.forEach((team, i) => {
     const points = tiles.reduce((n, t) => n + t.points * Math.min(t.claims[i], t.limit), 0);
     const done = tiles.filter(t => t.claims[i] >= t.limit).length;
-    Object.assign(team, { index: i, colour: EVENT.colours[i % EVENT.colours.length], points, done, ...stageOf(points, total) });
+    Object.assign(team, { index: i, color: EVENT.colors[i % EVENT.colors.length], points, done, ...stageOf(points, total) });
     team.launched = done === tiles.length;
     team.entries = [];
   });

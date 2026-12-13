@@ -3,7 +3,7 @@
 @font-face { font-family: "RuneScape"; font-weight: 700; src: url("../assets/fonts/runescape-bold.ttf") format("truetype"); }
 
 /* In-game look: bevelled stone interface frames, yellow and orange game text,
-   quest-list colours (red to do, green done) and a night sky behind it all. */
+   quest-list colors (red to do, green done) and a night sky behind it all. */
 :root {
   --stone: #3e3529;
   --stone-dark: #2b241c;

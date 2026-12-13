@@ -11,7 +11,7 @@ function render(race, state) {
     h('section', { class: 'panel crews-panel' },
       h('h2', { class: 'panel-title' }, 'The crews'),
       h('div', { class: 'crews' }, race.teams.map(t => h('section', { class: 'crew', style: teamStyle(t) },
-        h('div', { class: 'crew-rocket slot' }, rocketCard({ built: t.built, fuel: t.fuel, flying: t.launched, colour: t.colour })),
+        h('div', { class: 'crew-rocket slot' }, rocketCard({ built: t.built, fuel: t.fuel, flying: t.launched, color: t.color })),
         h('div', {},
           h('h3', {}, t.name),
           h('p', { class: 'captain' }, 'Captain ', h('b', {}, t.captain || 'TBD')),

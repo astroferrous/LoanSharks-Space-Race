@@ -1,6 +1,6 @@
 'use strict';
 // Mission Board: every tile by tier, with its points and which teams have done it.
-// Pick a team to see its board in quest-list colours: red still to do, green done.
+// Pick a team to see its board in quest-list colors: red still to do, green done.
 
 VIEWS.board = (() => {
 let latest = null;
@@ -26,14 +26,14 @@ function render() {
           teams.map(t => chip(t.name, team === t, () => { chosen = t.name; render(); }, t)))),
       h('p', { class: 'legend' }, team
         ? [h('b', { class: 'team-name', style: teamStyle(team) }, team.name), ': ', team.points + ' of ' + total + ' pts, ' + team.done + ' of ' + tiles.length + ' tiles. ',
-          'Quest-list colours: ', h('span', { class: 'todo' }, 'red'), ' is still to do, ', h('span', { class: 'done' }, 'green'), ' is done.']
+          'Quest-list colors: ', h('span', { class: 'todo' }, 'red'), ' is still to do, ', h('span', { class: 'done' }, 'green'), ' is done.']
         : [plural(tiles.length, 'tile') + ' worth ' + total + ' pts in all. Each square under a tile is a team: filled once that team has done it. ',
           'Pick a team to see its board.']),
       EVENT.tiers.map(tier => {
         const list = tiles.filter(t => tierOf(t.points) === tier);
         if (!list.length) return '';
         const pts = list.reduce((n, t) => n + t.points * t.limit, 0);
-        return h('section', { class: 'tier', style: { '--tier': tier.colour } },
+        return h('section', { class: 'tier', style: { '--tier': tier.color } },
           h('h3', {}, tier.name, h('small', {}, plural(list.length, 'tile') + ' · ' + pts + ' pts · ' + tier.blurb)),
           h('div', { class: 'tiles' }, list.map(tile => tileCard(tile, teams, team))));
       })),

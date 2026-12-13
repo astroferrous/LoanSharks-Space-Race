@@ -39,7 +39,7 @@ function teamCard(team, race) {
       h('h3', {}, team.name),
       h('span', { class: 'pts' }, h('b', {}, team.points), ' / ' + total)),
     h('div', { class: 'team-body' },
-      h('div', { class: 'rocket-art slot' }, rocketCard({ built: team.built, fuel: team.fuel, flying: team.launched, colour: team.colour })),
+      h('div', { class: 'rocket-art slot' }, rocketCard({ built: team.built, fuel: team.fuel, flying: team.launched, color: team.color })),
       h('div', { class: 'team-info' },
         h('p', { class: 'stage' }, stage),
         h('ol', { class: 'pieces' }, EVENT.pieces.map((p, i) => h('li', { class: i < team.built ? 'on' : '' }, p))),

@@ -20,8 +20,8 @@ const EVENT = {
   },
   refreshSeconds: 60,
 
-  // Team colours, in the order the teams appear on the sheet's Teams tab.
-  colours: ["#e0533d", "#3fb4c9", "#e9c046", "#9b6fd6", "#5fbf6a", "#e48bc0", "#f08a3c", "#c9c2b0"],
+  // Team colors, in the order the teams appear on the sheet's Teams tab.
+  colors: ["#e0533d", "#3fb4c9", "#e9c046", "#9b6fd6", "#5fbf6a", "#e48bc0", "#f08a3c", "#c9c2b0"],
 
   // The rocket, built from the bottom up. The build stage is the first half of the board's points,
   // split evenly between the pieces; the fuel stage is the second half; launch is the whole board.
@@ -30,9 +30,9 @@ const EVENT = {
   tickEvery: 20,
   // Mission Board tiers, by a tile's points (highest first).
   tiers: [
-    { name: "Moonshot", min: 12, colour: "#ff981f", blurb: "The big ones." },
-    { name: "Deep Orbit", min: 8, colour: "#ff66ff", blurb: "Long grinds and harder bosses." },
-    { name: "Low Orbit", min: 5, colour: "#00ffff", blurb: "Solid mid-level PvM." },
-    { name: "Liftoff", min: 0, colour: "#00ff00", blurb: "Quick wins to get the engine on." },
+    { name: "Moonshot", min: 12, color: "#ff981f", blurb: "The big ones." },
+    { name: "Deep Orbit", min: 8, color: "#ff66ff", blurb: "Long grinds and harder bosses." },
+    { name: "Low Orbit", min: 5, color: "#00ffff", blurb: "Solid mid-level PvM." },
+    { name: "Liftoff", min: 0, color: "#00ff00", blurb: "Quick wins to get the engine on." },
   ],
 };
