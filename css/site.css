@@ -1,0 +1,226 @@
+/* RuneLite client fonts. */
+@font-face { font-family: "RuneScape"; font-weight: 400; src: url("../assets/fonts/runescape.ttf") format("truetype"); }
+@font-face { font-family: "RuneScape"; font-weight: 700; src: url("../assets/fonts/runescape-bold.ttf") format("truetype"); }
+
+/* In-game look: bevelled stone interface frames, yellow and orange game text,
+   quest-list colours (red to do, green done) and a night sky behind it all. */
+:root {
+  --stone: #3e3529;
+  --stone-dark: #2b241c;
+  --stone-light: #5a4e3d;
+  --bevel-hi: #7a6c53;
+  --bevel-lo: #241e16;
+  --yellow: #ffff00;
+  --orange: #ff981f;
+  --white: #ffffff;
+  --muted: #c8bca4;
+  --green: #00ff00;
+  --red: #ff0000;
+  --cyan: #00ffff;
+  --team: var(--yellow);
+}
+* { box-sizing: border-box; }
+html { background: #04060d; }
+body {
+  margin: 0; min-height: 100vh; color: var(--white);
+  font: 400 19px/1.25 RuneScape, Verdana, sans-serif;
+  text-shadow: 1px 1px 0 #000;
+  background:
+    radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 72% 8%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 38% 62%, #c9d3ff 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 44%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 84%, #c9d3ff 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 30%, #fff 50%, transparent 51%),
+    linear-gradient(180deg, #0e162e 0%, #04060d 75%);
+  background-size: 420px 420px, 360px 360px, 520px 520px, 300px 300px, 460px 460px, 380px 380px, auto;
+  background-attachment: fixed;
+}
+a { color: var(--orange); }
+h1, h2, h3, h4 { font-weight: 700; margin: 0; line-height: 1.05; }
+main { max-width: 1240px; margin: 0 auto; padding: 0 14px 30px; }
+
+/* Stone frame shared by every interface panel. */
+.panel, .stages li, .tile, .event-tabs a, .chip, .slot, .badge, .button {
+  border: 3px solid; border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  outline: 2px solid #0b0907;
+}
+.panel {
+  background: linear-gradient(#0000, #0002), var(--stone);
+  box-shadow: inset 0 0 0 2px #17130e, inset 0 0 0 3px #5b4f3d, 0 8px 20px rgba(0, 0, 0, .6);
+}
+
+/* ------------------------------------------------------------ pixel art */
+.px { position: relative; width: 100%; }
+.px canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.px canvas[data-frame="1"] { display: none; }
+body.tick .px canvas[data-frame="0"] { display: none; }
+body.tick .px canvas[data-frame="1"] { display: block; }
+
+/* ------------------------------------------------------------ header and tabs */
+.masthead { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 20px 12px 8px; text-align: center; }
+.masthead .brand { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.masthead h1 { font-size: clamp(34px, 6vw, 62px); color: var(--orange); text-shadow: 3px 3px 0 #000; }
+.masthead .tagline { margin: 0; color: var(--yellow); font-size: 21px; }
+.crest-wrap { width: clamp(70px, 10vw, 110px); filter: drop-shadow(3px 3px 0 #000); }
+
+.event-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; padding: 0 10px; }
+.event-tabs a {
+  font-weight: 700; font-size: 19px; padding: 6px 16px; text-decoration: none; color: var(--yellow);
+  background: linear-gradient(var(--stone-light), #463c2f);
+}
+.event-tabs a:hover { color: var(--orange); background: linear-gradient(#66583f, #504432); }
+.event-tabs a[aria-current="page"] { color: var(--orange); border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo); background: #2e2720; }
+
+.section-title { margin: 26px 0 10px; font-size: 30px; color: var(--orange); text-shadow: 2px 2px 0 #000; }
+
+/* ------------------------------------------------------------ launch scene */
+.scene-panel { padding: 6px; }
+.scene { position: relative; border: 2px solid #0b0907; }
+.scene .labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; font: 700 22px RuneScape, sans-serif; }
+
+/* ------------------------------------------------------------ stage strip */
+.stages { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; }
+.stages li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--stone); }
+.stages .num {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  font-weight: 700; font-size: 22px; color: var(--yellow); background: var(--stone-dark);
+  border: 2px solid; border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo);
+}
+.stages b { display: block; color: var(--orange); font-size: 21px; }
+.stages small { color: var(--muted); font-size: 17px; }
+
+/* ------------------------------------------------------------ team cards */
+.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.team { padding: 10px 12px 12px; display: flex; flex-direction: column; }
+.team header { display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid #1a1510; box-shadow: 0 1px 0 #5b4f3d; }
+.team .rank { color: var(--yellow); font-weight: 700; }
+.team h3 { flex: 1; color: var(--team); font-size: 24px; }
+.team .pts { color: var(--muted); }
+.team .pts b { color: var(--yellow); font-size: 24px; }
+.team-body { display: flex; gap: 12px; margin: 10px 0; align-items: center; }
+.slot { background: var(--stone-dark); border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo); outline: none; }
+.rocket-art { flex: none; width: 86px; padding: 6px 8px; display: grid; place-items: end center; min-height: 170px;
+  background: linear-gradient(#0a1022, #1a2549); }
+.team-info { flex: 1; min-width: 0; }
+.stage { margin: 0 0 6px; font-weight: 700; font-size: 20px; color: var(--yellow); }
+.is-launched .stage { color: var(--green); }
+.pieces { list-style: none; margin: 0 0 8px; padding: 0; columns: 2; column-gap: 8px; font-size: 17px; }
+.pieces li { color: var(--red); }
+.pieces li.on { color: var(--green); }
+.fuel-gauge { display: flex; align-items: center; gap: 6px; font-size: 16px; color: var(--muted); }
+.fuel-gauge .bar, .track {
+  position: relative; flex: 1; height: 16px; background: #8a0000; border: 1px solid #000;
+}
+.fuel-gauge .bar i, .track i { display: block; height: 100%; background: #00b400; box-shadow: inset 0 2px 0 #3cdc3c, inset 0 -2px 0 #007a00; }
+.fuel-gauge .bar b, .track b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; line-height: 1; color: var(--white); }
+.next { margin: 8px 0 0; color: var(--cyan); font-size: 17px; }
+.track { flex: none; margin-top: auto; height: 18px; background: var(--stone-dark); }
+.track i { background: var(--orange); box-shadow: inset 0 2px 0 #ffc06a, inset 0 -2px 0 #b8620a; }
+.ticks { position: relative; height: 5px; margin: 2px 1px 0; }
+.ticks span { position: absolute; top: 0; width: 2px; height: 5px; margin-left: -1px; background: var(--yellow); box-shadow: 1px 1px 0 #000; }
+
+/* ------------------------------------------------------------ mission board */
+.board-panel { margin-top: 26px; padding: 14px; }
+.board-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.board-head h2 { font-size: 30px; color: var(--orange); text-shadow: 2px 2px 0 #000; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 700 17px RuneScape, sans-serif; color: var(--yellow); text-shadow: 1px 1px 0 #000; cursor: pointer;
+  padding: 4px 10px; display: flex; align-items: center; gap: 6px; background: linear-gradient(var(--stone-light), #463c2f);
+}
+.chip:hover { color: var(--orange); }
+.chip[aria-pressed="true"] { color: var(--orange); background: #2e2720; border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo); }
+.swatch { width: 12px; height: 12px; background: var(--team); border: 1px solid #000; }
+.legend { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.legend .todo { color: var(--red); } .legend .done { color: var(--green); }
+
+.tier { --tier: var(--yellow); margin-top: 16px; }
+.tier-moonshot { --tier: #ff981f; }
+.tier-deep-orbit { --tier: #ff66ff; }
+.tier-low-orbit { --tier: #00ffff; }
+.tier-liftoff { --tier: #00ff00; }
+.tier h3 { color: var(--tier); font-size: 23px; padding-bottom: 6px; border-bottom: 1px solid #1a1510; box-shadow: 0 1px 0 #5b4f3d; }
+.tier h3 small { color: var(--muted); font-weight: 400; font-size: 16px; margin-left: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+.tile { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: var(--stone-dark); outline-width: 1px; }
+.tile .slot { flex: none; display: grid; place-items: center; width: 48px; height: 48px; }
+.tile .art { max-width: 36px; max-height: 32px; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 #000); }
+.tile-text { flex: 1; min-width: 0; padding-right: 34px; }
+.tile h4 { font-size: 19px; color: var(--white); }
+.tile.todo h4 { color: var(--red); }
+.tile p { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
+.tile.done h4 { color: var(--green); }
+.tile.done .art { opacity: .9; }
+.badge {
+  position: absolute; top: 6px; right: 6px; min-width: 34px; padding: 3px 4px; text-align: center;
+  font-weight: 700; font-size: 19px; line-height: 1; color: var(--tier);
+  background: #1c1813; border-width: 2px; outline-width: 1px;
+}
+
+footer { text-align: center; color: var(--muted); padding: 18px; font-size: 16px; }
+
+/* ------------------------------------------------------------ shared bits */
+.button {
+  font: 700 17px RuneScape, sans-serif; color: var(--yellow); text-shadow: 1px 1px 0 #000; cursor: pointer;
+  padding: 3px 12px; background: linear-gradient(var(--stone-light), #463c2f); outline-width: 1px;
+}
+.button:hover { color: var(--orange); }
+.status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: 16px; }
+.status[hidden] { display: none; }
+.status .error { color: #ff6b6b; }
+.status .demo { color: var(--cyan); }
+.empty { color: var(--muted); padding: 12px; }
+.panel.empty { padding: 16px; }
+.winner { padding: 12px 16px; margin: 0 0 14px; font-size: 24px; color: var(--yellow); text-align: center; }
+.winner b { color: var(--team); }
+.team-name { color: var(--team); font-weight: 700; }
+.tally { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+.panel-title { font-size: 26px; color: var(--orange); text-shadow: 2px 2px 0 #000; margin-bottom: 8px; }
+
+/* Mission Board, all teams: a square per team under each tile. */
+.who { display: flex; gap: 4px; margin-top: 6px; }
+.who i { width: 14px; height: 14px; border: 1px solid #000; background: #1c1813; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--team) 45%, transparent); }
+.who i.on { background: var(--team); box-shadow: inset 1px 1px 0 #fff6, inset -1px -1px 0 #0006; }
+.tile .count { color: var(--yellow); }
+
+/* Flight Log */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--muted); }
+.log-wrap { overflow-x: auto; }
+.log { width: 100%; border-collapse: collapse; font-size: 17px; }
+.log th { text-align: left; color: var(--orange); font-weight: 700; padding: 6px 8px; border-bottom: 2px solid #1a1510; box-shadow: 0 1px 0 #5b4f3d; }
+.log td { padding: 5px 8px; border-bottom: 1px solid #2b241c; vertical-align: middle; }
+.log tr:nth-child(even) td { background: rgba(0, 0, 0, .12); }
+.log .time { color: var(--muted); white-space: nowrap; }
+.log .num { color: var(--yellow); text-align: right; }
+.log .milestone { color: var(--cyan); }
+.log tr.launch td { background: rgba(0, 255, 0, .08); }
+.log tr.launch .milestone { color: var(--green); font-weight: 700; }
+.tile-name { display: inline-flex; align-items: center; gap: 6px; }
+.tile-name .icon { width: 24px; height: 22px; object-fit: contain; filter: drop-shadow(1px 1px 0 #000); }
+
+/* Crews */
+.crews { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.crew { display: flex; gap: 12px; padding: 10px; background: var(--stone-dark); border-top: 4px solid var(--team); }
+.crew h3 { color: var(--team); font-size: 23px; }
+.crew-rocket { flex: none; width: 64px; padding: 4px 6px; display: grid; place-items: end center; background: linear-gradient(#0a1022, #1a2549); align-self: start; }
+.captain { margin: 4px 0; color: var(--muted); }
+.captain b { color: var(--yellow); }
+.crew-list { margin: 4px 0; padding-left: 22px; }
+.crew-count { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+
+/* Mission Rules */
+.articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.articles .panel { padding: 14px 16px; }
+.articles p, .articles li { color: #eee6d4; }
+.articles ul, .steps { padding-left: 22px; margin: 6px 0 0; }
+.articles li { margin-bottom: 6px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 6px 0 0; }
+.facts dt { color: var(--orange); font-weight: 700; }
+.facts dd { margin: 0; }
+
+@media (max-width: 720px) {
+  .stages { grid-template-columns: 1fr; }
+  .masthead { flex-direction: column; gap: 6px; }
+}
+.badge small { display: block; font-size: 12px; color: var(--muted); }
