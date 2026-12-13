@@ -185,6 +185,7 @@ footer { text-align: center; color: var(--muted); padding: 18px; font-size: 16px
 .tile .count { color: var(--yellow); }
 
 /* Flight Log */
+.log-panel, .crews-panel { padding: 12px 14px; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--muted); }
 .log-wrap { overflow-x: auto; }
 .log { width: 100%; border-collapse: collapse; font-size: 17px; }

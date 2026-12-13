@@ -17,7 +17,7 @@ function render() {
       t ? h('span', { class: 'swatch' }) : '', label);
   fill(main,
     status,
-    h('section', { class: 'panel' },
+    h('section', { class: 'panel log-panel' },
       h('div', { class: 'filters' },
         h('span', {}, 'Team:'),
         chip('All teams', !team, () => { chosen = ''; render(); }),
