@@ -220,12 +220,12 @@ function sceneFrame(teams, tick) {
   return s;
 }
 
-// The launch site: art drawn at half size, with crisp labels on top.
-function launchScene(teams) {
+// The launch site: art drawn small (out pixels wide; half size by default) and scaled up, with crisp labels on top.
+function launchScene(teams, out = 600) {
   const { W, H, ground, moonX } = SCENE;
   const wrap = document.createElement('div');
   wrap.className = 'scene';
-  wrap.append(pixelArt([sceneFrame(teams, 0), sceneFrame(teams, 1)], W, H, 600, "Launch site: every team's rocket, from Gielinor to the Moon"));
+  wrap.append(pixelArt([sceneFrame(teams, 0), sceneFrame(teams, 1)], W, H, out, "Launch site: every team's rocket, from Gielinor to the Moon"));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const text = (x, y, str, color, anchor = 'middle') =>
     `<text x="${x + 2}" y="${y + 2}" fill="#000" text-anchor="${anchor}">${esc(str)}</text><text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}">${esc(str)}</text>`;
